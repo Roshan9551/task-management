@@ -63,7 +63,10 @@ const taskSchema = new mongoose.Schema(
                   ref : 'User',
                   required : true
             },
-            changed
+            changedAt : {
+                  type : Date,
+                  default : Date.now,
+            }
       }]
 
 },

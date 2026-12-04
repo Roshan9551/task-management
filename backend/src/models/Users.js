@@ -22,15 +22,12 @@ const userSchema = new mongoose.Schema({
     enum: ["admin", "user"],
     default: "user",
   },
-  isVerified: {
-    type: Boolean,
-    default: false,
-  },
-  createdAt: {
-    type: Date,
-    default: Date.now,
-  },
-});
+ accountStatus : {
+  type :String,
+  enum : ['active','inactive'],
+  default : 'active'
+ },
+},{timestamps: true});
 
 export default mongoose.model("User", userSchema);
 
