@@ -1,4 +1,3 @@
-import mongoose from "mongoose";
 import Project from "../models/Projects.js";
 import Users from "../models/Users.js";
 

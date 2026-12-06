@@ -1,12 +1,12 @@
-import UserRepository from "../repositories/userRepository.js";
+import AuthRepository from "../repositories/AuthRepository.js";
 import UserModel from "../models/Users.js";
 import Password from "../utils/Password.js";
 import GenerateToken from "../utils/generateToken.js";
 
-class UserServices{
+class AuthServices{
 
     constructor(){
-        this.userRepo = new UserRepository(UserModel);
+        this.authRepo = new AuthRepository(UserModel);
         this.Password = new Password();
         this.generateToken = new GenerateToken();
 
@@ -14,7 +14,7 @@ class UserServices{
 
     async registerUser(user){
 
-        const existingUser = await this.userRepo.findUserByEmail(user.email);
+        const existingUser = await this.authRepo.findUserByEmail(user.email);
         if(existingUser){
             throw new Error("Email already exists")
         }
@@ -25,8 +25,8 @@ class UserServices{
             password : hashPass
         }
 
-        const userRegister = await this.userRepo.createUsers(userData);
-        console.log("UserResgister : ",userRegister)
+        const userRegister = await this.authRepo.createUsers(userData);
+        console.log("UserRegister : ",userRegister)
         if(!userRegister){
             throw new Error("User connection failed");
         }
@@ -35,7 +35,7 @@ class UserServices{
     }
 
     async loginUser(email,password){
-        const existingUser = await this.userRepo.findUserByEmail(email);
+        const existingUser = await this.authRepo.findUserByEmail(email);
 
         if(!existingUser){
             throw new Error("User not found");
@@ -62,6 +62,6 @@ class UserServices{
 
 }
 
-export default UserServices;
+export default AuthServices;
 
 

@@ -2,6 +2,6 @@ node_modules/
 .env
 .env.*
 !.env.example
+backend/.env
 dist/
-.DS_Storenode_modules/
-.env
+.DS_Store
