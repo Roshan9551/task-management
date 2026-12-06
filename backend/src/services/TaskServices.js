@@ -3,6 +3,7 @@ import ProjectServices from "./ProjectServices.js";
 import ProjectRepository from "../repositories/ProjectRepository.js";
 import TasksRepository from "../repositories/TasksRepository.js";
 import TaskAssignmentRepository from "../repositories/TasksAssignmentRepository.js";
+import Project from "../models/Projects.js";
 
 const VALID_STATUSES = ["pending", "in-progress", "completed"];
 const VALID_PRIORITIES = ["low", "medium", "high"];
@@ -14,7 +15,7 @@ class TaskServices{
         this.projectServ = new ProjectServices();
 
         this.taskAssignmentRepo = new TaskAssignmentRepository();
-        this.projectModel = projectModel;
+        this.projectModel = Project;
     }
 
     async createTask(taskData, userId){
