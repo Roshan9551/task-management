@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 
-const userSchema = new mongoose.Schema({
+const userSchema = new mongoose.Schema(
+  {
     name: {
       type: String,
       required: true,
@@ -22,10 +23,15 @@ const userSchema = new mongoose.Schema({
       enum: ["admin", "user"],
       default: "user",
     },
+    accountStatus: {
+      type: String,
+      enum: ["active", "inactive"],
+      default: "active",
+    },
   },
-    {
-      timestamps: true,
-    }
+  {
+    timestamps: true,
+  },
 );
 
 const UserModel = mongoose.model("User", userSchema);
