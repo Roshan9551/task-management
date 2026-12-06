@@ -9,6 +9,9 @@ router.post("/register",userController.registerUsers)
 router.post("/login",userController.loginUser);
 router.post("/logout",userController.logoutUser);
 
+router.post("/forgot-password", userController.forgetPassword);
+
+router.post("/reset-password", userController.resetPassword);
 
 export default router;
 

@@ -10,7 +10,8 @@ const config = {
   },
   cors: process.env.CORS_ORIGIN || "*",
   credentials: true,
-  secret_key: process.env.SECRETkEY
+  secret_key: process.env.SECRETkEY,
+  node_env: process.env.NODE_ENV,
 };
 
 export default config;
