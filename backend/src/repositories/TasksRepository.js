@@ -11,9 +11,8 @@ class TasksRepository{
         return await Tasks.find().populate("createdBy", "name email").populate("assignedTo","name email").populate("project", "name").sort({ createdAt: -1 });
     }
 
-    // find task by id
-    async getTaskById(taskId){
-        return await Tasks.findById(taskId).populate("createdBy", "name email").populate("assignedTo", "name email").populate("project", "name");
+    async getTaskById(taskId) {
+        return await Tasks.findById(taskId).populate("project", "name");
     }
 
     // update task details
@@ -51,6 +50,16 @@ class TasksRepository{
                 }
             ]
         }).populate("createdBy", "name email").populate("assignedTo", "name email").sort({ createdAt: -1 });
+    }
+
+    async getTasksByProjectId(projectId, filters = {}){
+        return await Tasks.find({ project: projectId, ...filters }).sort({ createdAt: -1 });
+    }
+
+    async updateTaskStatus(taskId, status){
+        const task = await Tasks.findById(taskId);
+        task.status = status;
+        return await task.save();
     }
 }
 
