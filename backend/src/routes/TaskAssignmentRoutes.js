@@ -1,9 +1,7 @@
 import express from 'express';
 
-
-const app = express();
-
-const router = app.Router();
+const router = express.Router();
+const taskController = new TaskController();
 
 router.post("/:taskId/assignUser", taskController.assignUser.bind(taskController));
 router.post("/:taskId/unassignUser", taskController.unassignUser.bind(taskController));

@@ -31,4 +31,4 @@ export class TaskAssignmentRepository {
                   { new : true,runValidators: true}
             )
       }
-}
+}export default TaskAssignmentRepository;
