@@ -8,7 +8,7 @@ import {
   updateUserRole,
   updateUserStatus,
   deleteUser,
-} from "../controllers/User.controller.js";
+} from "../controllers/UserController.js";
 
 const UserRoutes = express.Router();
 

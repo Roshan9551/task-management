@@ -1,9 +1,7 @@
-import UserModel from "../models/User.js";
 import UserRepository from "../repositories/UserRepository.js";
 import bcrypt from "bcryptjs";
 
-
-export const getAllUsers = async (req, res) => {
+export const getAllUsers = async (req, res) => {  
   try {
     const { name, email, role, accountStatus } = req.query;
 
@@ -27,7 +25,7 @@ export const getAllUsers = async (req, res) => {
     }
 
     // Find users matching the filters
-    const users = await UserModel.find(filter).select("-password");
+    const users = await UserRepository.findAll(filter);
 
     res.status(200).json({
       success: true,
@@ -42,8 +40,6 @@ export const getAllUsers = async (req, res) => {
     });
   }
 };
-
-
 
 export const getUserById = async (req, res) => {
   try {
@@ -82,7 +78,7 @@ export const createUser = async (req, res) => {
     }
 
     // Check whether the email already exists
-    const existingUser = await UserModel.findOne({ email });
+    const existingUser = await UserRepository.findByEmail( email );
 
     if (existingUser) {
       return res.status(409).json({
@@ -95,7 +91,7 @@ export const createUser = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     // Create a new user
-    const newUser = await UserModel.create({
+    const newUser = await UserRepository.create({
       name,
       email,
       password: hashedPassword,
@@ -125,14 +121,10 @@ export const updateUserProfile = async (req, res) => {
     const { name, email, avatar } = req.body;
 
     // Update the user
-    const updatedUser = await UserModel.findByIdAndUpdate(
+    const updatedUser = await UserRepository.updateUserProfile(
       req.params.id,
-      { name, email, avatar },
-      {
-        returnDocument: "after",
-        runValidators: true,
-      },
-    ).select("-password");
+      { name, email, avatar }
+    );
 
     // Check whether the user exists
     if (!updatedUser) {
@@ -156,19 +148,14 @@ export const updateUserProfile = async (req, res) => {
   }
 };
 
-
 export const updateUserRole = async (req, res) => {
   try {
     const { role } = req.body;
 
-    const updatedUser = await UserModel.findByIdAndUpdate(
+    const updatedUser = await UserRepository.updateUserRole(
       req.params.id,
-      { role },
-      {
-        returnDocument: "after",
-        runValidators: true,
-      },
-    ).select("-password");
+      role
+    );
 
     if (!updatedUser) {
       return res.status(404).json({
@@ -191,19 +178,14 @@ export const updateUserRole = async (req, res) => {
   }
 };
 
-
 export const updateUserStatus = async (req, res) => {
   try {
     const { accountStatus } = req.body;
 
-    const updatedUser = await UserModel.findByIdAndUpdate(
+    const updatedUser = await UserRepository.updateStatus(
       req.params.id,
-      { accountStatus },
-      {
-        returnDocument: "after",
-        runValidators: true,
-      },
-    ).select("-password");
+      accountStatus
+    );
 
     if (!updatedUser) {
       return res.status(404).json({
@@ -226,10 +208,9 @@ export const updateUserStatus = async (req, res) => {
   }
 };
 
-
 export const deleteUser = async (req, res) => {
   try {
-    const deletedUser = await UserModel.findByIdAndDelete(req.params.id);
+    const deletedUser = await UserRepository.deleteById(req.params.id);
 
     if (!deletedUser) {
       return res.status(404).json({
