@@ -1,4 +1,5 @@
 import UserServices from "../services/UserServices.js";
+import uploadToCloudinary from "../utils/uploadToCloudinary.js";
 
 class UserController {
   constructor() {
@@ -7,13 +8,19 @@ class UserController {
 
   registerUsers = async (req, res) => {
     try {
+      let avatarUrl = "";
+      if(req.file){
+        const result = await uploadToCloudinary(req.file.path);
+        avatarUrl = result.secure_url;
+
+      }
       const { name, email, avatar, password } = req.body;
 
       const createUser = await this.userServices.registerUser({
         name,
         email,
         password,
-        avatar,
+        avatar :avatarUrl,
       });
 
       return res.status(201).json({
