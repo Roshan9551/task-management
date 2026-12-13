@@ -7,7 +7,7 @@ class ProjectController{
 
     async createProject(req, res){
         try{
-            const { name, description, members = [] } = req.body;
+            const { name, description, members = [], status } = req.body;
 
             // validate required fields
             if (!name || !description) {
@@ -33,7 +33,7 @@ class ProjectController{
 
 
             const project = await this.projectServices.createProject(
-                { name, description, members }, userId
+                { name, description, members, status }, userId
             );
 
             return res.status(200).json({
@@ -93,9 +93,9 @@ class ProjectController{
             const { projectId } = req.params;
             const userId = req.query.userId;
 
-            const { name, description } = req.body;
+            const { name, description, status } = req.body;
 
-            if (name === undefined && description === undefined) {
+            if (name === undefined && description === undefined && status === undefined) {
                 return res.status(400).json({
                     message: "Please provide at least one field to update"
                 });
@@ -109,6 +109,10 @@ class ProjectController{
 
             if(description !== undefined){
                 updateData.description = description;
+            }
+
+            if(status !== undefined){
+                updateData.status = status;
             }
 
             const project = await this.projectServices.updateProject(projectId, updateData, userId);
